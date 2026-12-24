@@ -1,10 +1,10 @@
 id: linear
-name: Linear (Ava agent)
+name: Linear
 version: 0.1.0
 description: >-
   Full Linear integration in one plugin — six linear_* tools (list teams/issues,
   search, get, create with dedup, comment), an OAuth agent identity so comments and
-  agent-session activities post AS Ava, and inbound "Ava as a Linear agent" handling
+  agent-session activities post as the agent, and inbound "Linear agent" handling
   via a stale/pending session POLLER (works behind a LAN — no public URL) plus an
   optional HMAC webhook fast-path + OAuth routes. Outbound tools need only
   LINEAR_API_KEY; the agent identity needs a Linear OAuth app — authorize once at
@@ -24,7 +24,7 @@ public_paths:
   - /plugins/linear/view     # the console view PAGE (browser iframe load can't carry a bearer)
 
 # Console view (ADR 0026) — a left-rail dashboard: config/connection status, the
-# "Authorize Ava on Linear" OAuth action, and recent assigned issues. Its data is
+# OAuth authorize action, and recent assigned issues. Its data is
 # fetched from the GATED /api/plugins/linear/* routes with the operator bearer.
 views:
   - { id: linear, label: Linear, icon: SquareKanban, path: /plugins/linear/view, placement: right }
